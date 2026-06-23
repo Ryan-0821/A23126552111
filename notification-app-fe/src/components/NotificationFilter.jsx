@@ -1,17 +1,30 @@
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
+/**
+ * NotificationFilter component - allows users to filter notifications by type.
+ */
 
-const filters = ["All", "Placement", "Result", "Event"];
+import { ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Log } from '../utils/logger.js';
+
+const filters = ['All', 'Placement', 'Result', 'Event'];
 
 export function NotificationFilter({ value, onChange }) {
+  const handleChange = (_event, newValue) => {
+    if (newValue !== null) {
+      Log('frontend', 'info', 'component', `Filter changed to: ${newValue}`);
+      onChange(newValue);
+    }
+  };
+
   return (
     <ToggleButtonGroup
       value={value}
       exclusive
+      onChange={handleChange}
       size="small"
-      sx={{ flexWrap: "wrap", gap: 0.5 }}
+      sx={{ flexWrap: 'wrap', gap: 0.5 }}
     >
       {filters.map((type) => (
-        <ToggleButton value={type} sx={{ textTransform: "none", px: 2 }}>
+        <ToggleButton key={type} value={type} sx={{ textTransform: 'none', px: 2 }}>
           {type}
         </ToggleButton>
       ))}
